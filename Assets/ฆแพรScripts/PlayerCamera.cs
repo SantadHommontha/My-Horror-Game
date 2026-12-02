@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
-    public Transform playerBody;      // ลาก Object ตัวละคร (Player) มาใส่
+    public Transform playerBody;    
     public float mouseSensitivity = 150f;
     public float maxLookAngle = 80f;  // จำกัดมุมก้ม-เงยไม่ให้ตีลังกา
 
@@ -22,12 +22,12 @@ public class PlayerCamera : MonoBehaviour
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
-        // 1. ก้ม-เงย: หมุนแกน X ที่กล้อง
+        // ก้ม-เงย ต้องหมุนแกน X ที่กล้อง
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -maxLookAngle, maxLookAngle);
         transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
-        // 2. หันซ้าย-ขวา: หมุนแกน Y ที่ตัวละคร เพื่อให้ทิศทางเดินไปตามหน้าจอ
+        // หันซ้าย-ขวา หมุนแกน Y ที่ตัวละคร 
         playerBody.Rotate(Vector3.up * mouseX);
     }
 }
