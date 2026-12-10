@@ -7,9 +7,9 @@ public class ฌGhostScript : MonoBehaviour
 {
     public Transform target;
     public float speed = 5f;
-
     private NavMeshAgent agent;
-    // Start is called before the first frame update
+   
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
