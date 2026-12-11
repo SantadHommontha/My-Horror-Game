@@ -16,7 +16,7 @@ public class GhostScript : MonoBehaviour
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-
+       
         if(agent)
         {
             agent.speed = speed;
