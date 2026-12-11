@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class ฌGhostScript : MonoBehaviour
+public class GhostScript : MonoBehaviour
 {
     public Transform target;
     public float speed = 5f;
     private NavMeshAgent agent;
    
+
+    [SerializeField] private float detectionRange = 10f;
+
 
     void Start()
     {
