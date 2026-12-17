@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 68542957}
   - component: {fileID: 68542956}
   - component: {fileID: 68542955}
+  - component: {fileID: 68542961}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -150,13 +151,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 68542954}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d151025a6b99671be9b4bc6073b8864d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 716212258}
   speed: 5
+  detectionRange: 10
 --- !u!195 &68542956
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -267,6 +269,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &68542961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68542954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e40cc1dc184ddf8b03e9708691a733, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 716212258}
+  hp: 100
+  isDead: 0
+  detectRange: 12
+  attackRange: 2
+  walkSpeed: 2.5
+  runSpeed: 6
+  walkToRunDuration: 3
+  attackCooldown: 1.2
+  currentState: 0
 --- !u!1 &222145296
 GameObject:
   m_ObjectHideFlags: 0
@@ -720,7 +744,7 @@ Transform:
   m_GameObject: {fileID: 716212254}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.6787057, y: 3.416438, z: -7}
+  m_LocalPosition: {x: -3.6787057, y: 3.416438, z: -10.26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

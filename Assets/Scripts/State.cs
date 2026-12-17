@@ -17,6 +17,8 @@ public class State : MonoBehaviour
     public Material blue;
     public StateTest currentState = StateTest.Idle;
 
+    public Transform ff;
+    public Rigidbody rb;
 
     public void StartState(StateTest newState)
     {
