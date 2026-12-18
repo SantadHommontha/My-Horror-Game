@@ -39,7 +39,7 @@ public class GhostScript : MonoBehaviour
     {
         if(agent == null) return;
 
-       if(Vector3.Distance(target.position,transform.position) <= distanToMove)
+       if(Vector3.Distance(target.position,transform.position) <= distanToMove && isAttack == false)
         {
              agent.SetDestination(target.position);
              agent.isStopped = false;
@@ -65,10 +65,12 @@ public class GhostScript : MonoBehaviour
               if(attackTimer >= timeToAttack)
             {
                  Debug.Log("Attack");
+                 isAttack = true;
                  attackTimer = 0;
             }
             else
             {
+                  isAttack = false;
                 attackTimer += Time.deltaTime;
             }
            
