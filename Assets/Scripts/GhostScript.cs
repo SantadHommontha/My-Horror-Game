@@ -59,9 +59,10 @@ public class GhostScript : MonoBehaviour
             agent.isStopped = true;
         }
         // Debug.Log($"Distance:{Vector3.Distance(target.position,transform.position)}");
-
+     
         if(Vector3.Distance(target.position,transform.position) <= distanToAttack)
         {
+
               if(attackTimer >= timeToAttack)
             {
                  Debug.Log("Attack");
